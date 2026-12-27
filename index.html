@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="A little winter date in Kasol, planned with love by Dishank for Ayushi.">
+  <title>A Winter Date in Kasol — Dishank &amp; Ayushi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#" aria-label="A Winter Date in Kasol home"><span class="wordmark-icon">✦</span> Kasol, with love</a>
+    <div class="top-actions">
+      <div class="progress-wrap" aria-label="Date journey progress">
+        <span class="progress-caption">OUR LITTLE JOURNEY</span>
+        <div class="progress-track" id="progress-track"></div>
+      </div>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn on ambient sound">
+        <i data-lucide="volume-x" aria-hidden="true"></i><span class="sound-label">Sound off</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="journey">
+    <section class="scene welcome active" data-scene="0" aria-labelledby="welcome-title">
+      <div class="welcome-art" aria-hidden="true">
+        <div class="moon"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+        <div class="pine pine-one"></div><div class="pine pine-two"></div><div class="pine pine-three"></div>
+        <div class="cabin"><span class="cabin-roof"></span><span class="cabin-body"></span><span class="cabin-window"></span></div>
+        <span class="art-star star-a">✦</span><span class="art-star star-b">✧</span><span class="art-star star-c">✦</span>
+      </div>
+      <div class="welcome-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A little winter wonderland <span class="eyebrow-line"></span></p>
+        <h1 id="welcome-title">Welcome to<br><em>Kasol, Ayushi</em></h1>
+        <p class="lead">A special snowy date, planned just for you.<br><span class="signature">Love, Dishank.</span></p>
+        <button class="primary-button" type="button" data-go="1">Begin our date <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+        <p class="welcome-note"><i data-lucide="snowflake" aria-hidden="true"></i> Take my hand; our first stop is waiting.</p>
+      </div>
+      <span class="vertical-caption">HIMACHAL PRADESH · 32.01° N 77.31° E</span>
+    </section>
+
+    <section class="scene" data-scene="1" aria-labelledby="market-title" hidden>
+      <div class="scene-heading">
+        <p class="eyebrow"><span class="stop-number">01</span> FIRST STOP · THE LITTLE MARKET</p>
+        <h2 id="market-title">A keepsake from <em>Kasol</em></h2>
+        <p class="scene-intro">A tiny snowy market, full of lovely things. Pick anything that catches your eye.</p>
+      </div>
+      <div class="market-layout">
+        <div class="market-stall">
+          <div class="stall-lights" aria-hidden="true">✦ · ✧ · ✦ · ✧ · ✦</div>
+          <div class="stall-sign">The little pine &amp; thread <span>HANDPICKED WITH LOVE</span></div>
+          <div class="item-grid" id="market-items"></div>
+          <div class="stall-counter"><span class="counter-snow">❄</span><span id="basket-count">Your basket is waiting</span><span class="counter-snow">❄</span></div>
+        </div>
+        <aside class="market-note">
+          <div class="basket-icon"><i data-lucide="shopping-basket" aria-hidden="true"></i><span id="basket-badge">0</span></div>
+          <p class="eyebrow">A LITTLE SOMETHING</p>
+          <h3>For your<br>date basket</h3>
+          <p id="market-comment" class="comment-box" aria-live="polite">Choose a treasure and I’ll tell you why it made me think of you.</p>
+          <div class="basket-items" id="basket-items" aria-live="polite"></div>
+        </aside>
+      </div>
+      <div class="scene-footer"><span class="footer-aside">No rush, my love.</span><button class="secondary-button" type="button" data-go="2">Next stop <i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+    </section>
+
+    <section class="scene" data-scene="2" aria-labelledby="valley-title" hidden>
+      <div class="scene-heading">
+        <p class="eyebrow"><span class="stop-number">02</span> A WALK THROUGH THE VALLEY</p>
+        <h2 id="valley-title">Snowflakes &amp; <em>slow moments</em></h2>
+        <p class="scene-intro">The Parvati Valley is quiet under its winter blanket. Find the little lights along our way.</p>
+      </div>
+      <div class="valley-scene">
+        <div class="valley-sky" aria-hidden="true"><span class="valley-moon"></span><span class="valley-star">✦</span><span class="valley-star">✧</span></div>
+        <div class="valley-range range-far" aria-hidden="true"></div><div class="valley-range range-near" aria-hidden="true"></div>
+        <div class="valley-pines" aria-hidden="true">♠　♠　♠　♠　♠　♠　♠</div>
+        <div class="valley-path" aria-hidden="true"></div>
+        <button class="hotspot hotspot-one" type="button" aria-label="A note about the first snowflake" data-note="The first snowflake landed on your sleeve. I was looking at you, so I almost missed it."><span>✦</span></button>
+        <button class="hotspot hotspot-two" type="button" aria-label="A note about the mountain view" data-note="This view is beautiful, but it still isn’t the loveliest thing I get to look at."><span>✦</span></button>
+        <button class="hotspot hotspot-three" type="button" aria-label="A note about walking together" data-note="Let’s take the long way back. There’s nowhere else I’d rather be."><span>✦</span></button>
+        <div class="hotspot-note" id="hotspot-note" aria-live="polite">Tap a glowing light to find a note from me.</div>
+      </div>
+      <div class="scene-footer"><span class="footer-aside">Shall we warm up inside?</span><button class="secondary-button" type="button" data-go="3">To the mountain library <i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+    </section>
+
+    <section class="scene library-scene" data-scene="3" aria-labelledby="library-title" hidden>
+      <div class="scene-heading">
+        <p class="eyebrow"><span class="stop-number">02</span> THE MOUNTAIN LIBRARY</p>
+        <h2 id="library-title">A quiet corner, <em>just for us</em></h2>
+        <p class="scene-intro">Come in from the cold. There’s a book on the shelf with your name on it.</p>
+      </div>
+      <div class="library-room">
+        <div class="library-window" aria-hidden="true"><div class="window-moon"></div><div class="window-mountains"></div><div class="window-snow">❄　·　❄</div></div>
+        <div class="bookshelf" aria-hidden="true"><div class="shelf-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="shelf-board"></div><div class="shelf-row lower"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="shelf-board"></div></div>
+        <div class="library-fire" aria-hidden="true"><div class="fireplace"><span class="fire">♨</span></div><span class="fire-glow"></span></div>
+        <button class="story-book" id="story-book" type="button" aria-haspopup="dialog" aria-controls="letter-dialog">
+          <span class="book-sparkle">✦</span><span class="book-title">Our<br>Story</span><span class="book-heart">♡</span><span class="book-prompt">OPEN ME</span>
+        </button>
+        <p class="library-caption">A little letter, written for you</p>
+      </div>
+      <div class="scene-footer"><span class="footer-aside">One more little stop.</span><button class="secondary-button" type="button" data-go="4">To Shankar Mandir <i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+    </section>
+
+    <section class="scene temple-scene" data-scene="4" aria-labelledby="temple-title" hidden>
+      <div class="scene-heading">
+        <p class="eyebrow"><span class="stop-number">03</span> A MOMENT FOR BLESSINGS</p>
+        <h2 id="temple-title">Peace at <em>Shankar Mandir</em></h2>
+        <p class="scene-intro">The mountains grow still around the temple. Let’s make a wish together.</p>
+      </div>
+      <div class="temple-courtyard">
+        <div class="temple-sky" aria-hidden="true"><span>✧</span><span>✦</span><span>·</span><span>✦</span></div>
+        <div class="temple-mountain" aria-hidden="true"></div>
+        <div class="temple-building" aria-hidden="true"><div class="temple-roof"></div><div class="temple-spire"></div><div class="temple-door"></div><div class="temple-mark">ॐ</div></div>
+        <button class="temple-bell" id="temple-bell" type="button" aria-label="Ring the temple bell"><span class="bell-rope"></span><span class="bell-shape">♢</span><span class="bell-label">RING FOR BLESSINGS</span></button>
+        <button class="diya diya-left" type="button" aria-label="Light the diya"><span class="diya-flame">✦</span><span class="diya-bowl">◡</span></button>
+        <button class="diya diya-right" type="button" aria-label="Light another diya"><span class="diya-flame">✦</span><span class="diya-bowl">◡</span></button>
+        <div class="blessing" id="blessing" aria-live="polite" hidden><span class="blessing-mark">ॐ</span><p>May our days be filled with love, our hearts with peace, and our lives with the joy of always finding our way back to each other.</p><span>With all my love, Dishank</span></div>
+        <p class="temple-hint" id="temple-hint">Ring the bell, then light a diya.</p>
+      </div>
+      <div class="scene-footer"><span class="footer-aside">My wish is already here.</span><button class="secondary-button" type="button" data-go="5">One last ride <i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+    </section>
+
+    <section class="scene tram-scene" data-scene="5" aria-labelledby="tram-title" hidden>
+      <div class="scene-heading">
+        <p class="eyebrow"><span class="stop-number">04</span> ABOVE THE WINTER VALLEY</p>
+        <h2 id="tram-title">A ride to the <em>top of the world</em></h2>
+        <p class="scene-intro">Just you and me, floating above the snowy peaks.</p>
+      </div>
+      <div class="tram-landscape">
+        <div class="tram-stars" aria-hidden="true">✦　·　✧　　　·　　　✦　　✧　·　✦</div>
+        <div class="tram-moon"></div><div class="tram-peak peak-one"></div><div class="tram-peak peak-two"></div><div class="tram-peak peak-three"></div>
+        <div class="tram-pine-line" aria-hidden="true">♠　♠　♠　♠　♠　♠　♠　♠　♠</div>
+        <div class="tram-cable" aria-hidden="true"></div>
+        <div class="tram-car" id="tram-car" aria-label="Cable car">
+          <div class="tram-wire"></div><div class="tram-cabin"><span class="tram-window"></span><span class="tram-window"></span><span class="tram-door"></span><span class="tram-cabin-light"></span></div>
+        </div>
+        <div class="peak-message" id="peak-message" hidden><p>Up here, with the whole world below us, there’s only one thing I want to ask you…</p><span>— Dishank</span></div>
+        <button class="ring-box" id="ring-box" type="button" aria-label="Open the ring box" hidden><span class="ring-box-lid"></span><span class="ring-box-base"></span><span class="ring-sparkle">✧</span><span class="ring-box-hint">A question for you</span></button>
+        <div class="proposal" id="proposal" hidden><div class="ring-illustration" aria-hidden="true"><span class="ring-band"></span><span class="ring-gem">✦</span></div><p>Ayushi, will you be<br><em>mine forever?</em></p><button class="yes-button" id="yes-button" type="button">Yes! <span>♡</span></button></div>
+        <div class="heart-burst" id="heart-burst" aria-hidden="true"></div>
+      </div>
+      <div class="scene-footer"><span class="footer-aside" id="tram-footer">The view is almost as lovely as you.</span><button class="secondary-button" id="peak-button" type="button">Arrive at the peak <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div>
+    </section>
+
+    <section class="scene keepsake-scene" data-scene="6" aria-labelledby="keepsake-title" hidden>
+      <div class="keepsake-orbit" aria-hidden="true"><span>♡</span><span>✦</span><span>❄</span><span>♡</span><span>✧</span></div>
+      <div class="keepsake-card">
+        <p class="eyebrow"><span class="eyebrow-line"></span> OUR LITTLE WINTER <span class="eyebrow-line"></span></p>
+        <div class="keepsake-heart" aria-hidden="true">♡</div>
+        <h2 id="keepsake-title">Forever Yours,&#32;<br><em>Dishank &amp; Ayushi</em></h2>
+        <p class="keepsake-place"><i data-lucide="map-pin" aria-hidden="true"></i> — Kasol.</p>
+        <div class="keepsake-divider"><span>✦</span></div>
+        <p class="keepsake-note">The snow may melt, but this little moment is ours to keep.</p>
+        <button class="quiet-button" id="restart-button" type="button"><i data-lucide="rotate-ccw" aria-hidden="true"></i> Relive our date</button>
+      </div>
+      <p class="keepsake-footer">Made with love, for Ayushi <span>♡</span></p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>MADE WITH LOVE IN KASOL</span><span>✦</span><span>DISHANK &amp; AYUSHI</span></footer>
+
+  <div class="dialog-backdrop" id="letter-dialog" role="dialog" aria-modal="true" aria-labelledby="letter-title" hidden>
+    <div class="letter-card">
+      <button class="dialog-close" id="close-letter" type="button" aria-label="Close the letter"><i data-lucide="x" aria-hidden="true"></i></button>
+      <span class="letter-flourish" aria-hidden="true">✧</span>
+      <p class="eyebrow">A NOTE FROM MY HEART</p>
+      <h2 id="letter-title">My dearest Ayushi,</h2>
+      <div class="letter-body">
+        <p>Somehow, every ordinary day feels a little more beautiful when I get to share it with you. Today, I wanted to give us a small pause from the world—a few snowy paths, warm lights, and the simple joy of being side by side.</p>
+        <p>Thank you for being my favourite person to come home to, my soft place to land, and my best reason to look forward to all the days ahead. Wherever we go, I hope we keep choosing each other, one little adventure at a time.</p>
+      </div>
+      <p class="letter-signoff">All my love, always,<br><em>Dishank</em> <span>♡</span></p>
+    </div>
+  </div>
+</body>
+</html>
